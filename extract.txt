@@ -1,0 +1,19 @@
+Method: convert the y-position of each data point to dollars.
+
+1. Open the chart. Use SVG coordinates if it is an SVG; otherwise zoom in and measure pixels.
+2. Record the y-position of at least 3 labelled gridlines (ticks).
+3. Record the y-position of each of the 12 data points (bar top or marker centre).
+4. Check that the axis is linear, fit a line through the ticks, and convert each point.
+5. Round to whole dollars. Tick errors should be close to 0 and all 12 dates present.
+
+Script (replace the sample numbers with measured ones):
+
+import json, numpy as np
+ASSIGNMENT = "YOUR-ID"
+ticks  = {520.0: 0, 420.0: 20000, 320.0: 40000}
+points = {"D01": 458.275, "D02": 180.55}
+m, c = np.polyfit(list(ticks), list(ticks.values()), 1)
+for y, v in ticks.items(): print(v, "error", round(m*y + c - v, 1))
+values = {d: int(round(m*y + c)) for d, y in points.items()}
+print(len(values), "of 12", values)
+json.dump({"assignment": ASSIGNMENT, "values": values}, open("report.json", "w"))
